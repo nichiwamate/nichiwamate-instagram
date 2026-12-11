@@ -82,23 +82,24 @@ def cover_night():
     return s.svg(480)
 
 def drink_scene():
-    # 壁なしの座敷（横長）：机の上にジョッキと一升びん、手前に車のかぎと×
+    # 壁なしの座敷（横長）：机の上にジョッキと一升びん、となりに×をつけた車
     s = Scene(560, 240, u=26, ox=170, oy=30, seed=23)
-    s.plane(0, 0, 9, 4.2, 0, FLOOR, n=5)
+    s.plane(0, 0, 5.4, 3.4, 0, FLOOR, n=3)
+    s.plane(5.4, 0, 10.2, 3.4, 0, ASPH, n=3, j=0.03)
     s.box(0.4, 0.4, 0, 4.4, 2.4, 0.9, '#b98a5e', top='#e7c79a')
     mug(s, 1.2, 1.4, 0.9); mug(s, 2.4, 2.0, 0.9); bottle(s, 3.7, 1.2, 0.9)
-    key(s, 5.6, 1.6, 0.02, 1.9); ng(s, 7.6, 1.2, 0.2, 0.75)
+    car(s, 6.4, 0.9, BLUE); ng(s, 7.9, 1.6, 1.0, 1.2)
     return s.svg(480)
 
 def street_scene():
-    s = Scene(520, 240, u=22, ox=180, oy=40, seed=25)
-    s.plane(0, 0, 12, 4.4, 0, NIGHT_G, n=6, j=0.06)
-    s.plane(4.6, 0.4, 11.6, 4.2, 0.01, '#5b5e66', n=4, j=0.03)
-    s.line3((8.2, 0.5, 0.02), (8.2, 4.1, 0.02), '#ffffff', 3)
-    road(s, 0, 12, 4.4, 6.4, True)
-    izakaya(s, 0.6, 1.0)
-    car(s, 4.9, 1.6, BLUE)
-    key(s, 8.7, 2.2, 0.02, 1.6); ng(s, 10.6, 1.6, 0.2, 0.6)
+    # 夜のお店と駐車場：×をつけた車
+    s = Scene(520, 240, u=22, ox=150, oy=40, seed=25)
+    s.plane(0, 0, 10, 4.0, 0, NIGHT_G, n=5, j=0.06)
+    s.plane(4.4, 0.3, 9.8, 3.9, 0.01, '#5b5e66', n=3, j=0.03)
+    for xx in (4.6, 9.6): s.line3((xx, 0.4, 0.02), (xx, 3.8, 0.02), '#ffffff', 3)
+    road(s, 0, 10, 4.0, 5.6, True)
+    izakaya(s, 0.5, 0.8)
+    car(s, 5.6, 1.4, BLUE); ng(s, 7.1, 2.1, 1.0, 1.25)
     return s.svg(480)
 
 def home_scene():

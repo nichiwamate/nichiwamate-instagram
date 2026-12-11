@@ -3,7 +3,7 @@ import sys, os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from page import render, FT
 import lowpoly_car as K
 from lowpoly import fit
-COV=fit(K.cover_night(),600,300); DRK=fit(K.drink_scene(),640,220); STR=fit(K.street_scene(),600,190); HOM=fit(K.home_scene(),600,240); ICO=fit(K.summary_icon(),220,100)
+COV=fit(K.cover_night(),600,300); DRK=fit(K.drink_scene(),640,220); STR=fit(K.street_scene(),620,215); HOM=fit(K.home_scene(),600,240); ICO=fit(K.summary_icon(),220,100)
 N=5
 def pg(i): return f'<div class="pg">{i}/{N}</div>'
 X="""
