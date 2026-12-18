@@ -4,8 +4,9 @@
 
 - `lowpoly.py` … ローポリの基本（`Scene`：箱・円柱・屋根・木・床・壁）と、部屋・暖房器具・事務所の部品、`fit()`（イラストを枠に収める）
 - `lowpoly_car.py` … 車・道路・家・お店（赤ちょうちん）・ジョッキ・一升びん・車のかぎ・×印・書類・カレンダー・書類箱（12/12・12/16 で追加）
+- `lowpoly_season.py` … 門松・温度計・太陽・雲・雪のつぶ・スマホ（12/19・12/23 で追加）
 - `page.py` … 1080×1080 の投稿画像を書き出す共通部品（CSS・フッター・はみ出し測定）
-- 見本：`example_2026-12-05_lowpoly.py`（6枚）、`example_2026-12-09_lowpoly.py`（3枚）、`example_2026-12-12_lowpoly.py`（5枚）、`example_2026-12-16_lowpoly.py`（3枚）。`python3 見本.py 出力フォルダ` で JPEG を出力し、はみ出しを測って表示する
+- 見本：`example_2026-12-05_lowpoly.py`（6枚）、`example_2026-12-09_lowpoly.py`（3枚）、`example_2026-12-12_lowpoly.py`（5枚）、`example_2026-12-16_lowpoly.py`（3枚）、`example_2026-12-19_lowpoly.py`（3枚・お知らせ）、`example_2026-12-23_lowpoly.py`（3枚）。`python3 見本.py 出力フォルダ` で JPEG を出力し、はみ出しを測って表示する
 
 ---
 ## 旧メモ（昔のRPG風。今は使わない）
