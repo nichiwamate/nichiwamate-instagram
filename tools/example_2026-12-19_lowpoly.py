@@ -4,7 +4,7 @@ import sys, os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from page import render, FT
 import lowpoly_season as S
 from lowpoly import fit
-COV=fit(S.newyear_cover(),560,260); PH=fit(S.phone_scene(),640,230)
+COV=fit(S.newyear_cover(),560,260); PH=fit(S.phone_scene(),600,190)
 N=2
 def pg(i): return f'<div class="pg">{i}/{N}</div>'
 BL='<span class="blank">【　月　日（　）】</span>'
@@ -34,7 +34,8 @@ f"""<div class="f">{pg(2)}<div class="lb">休み前のチェック</div>
 <div class="ci"><div class="ck">✓</div>保険証券で事故受付の番号を確認</div>
 <div class="ci"><div class="ck">✓</div>保険証券の置き場所を確認</div>
 <div class="ci"><div class="ck">✓</div>事故のときは、まず安全確保と警察へ連絡</div></div>
-<p class="t" style="font-weight:700;margin-top:4px;font-size:28px">年明けのご相談もお気軽にどうぞ。<br>本年もありがとうございました。</p>
+<p class="t" style="font-weight:900;margin-top:4px;font-size:30px;color:#c0703a">事故の際は、担当者か代理店へご連絡ください。</p>
+<p class="t" style="font-weight:700;margin-top:2px;font-size:28px">年明けのご相談もお気軽にどうぞ。<br>本年もありがとうございました。</p>
 <p style="font-size:38px;font-weight:900;color:#c0703a;margin-top:2px">TEL 086-522-1176</p>
 {FT}</div>""",
 ]
