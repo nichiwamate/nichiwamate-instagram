@@ -1,5 +1,5 @@
 # 12/19 年末年始休業のお知らせ（3枚・ローポリ）  python3 example_2026-12-19_lowpoly.py 出力フォルダ
-# 休業日は森川さんに埋めてもらう【 】の空欄。共栄火災の番号も公式サイトで確認できなかったため空欄。
+# 休業日は森川さん指定（12/31〜1/3、1/4から営業）。共栄火災の番号は公式サイトで確認できなかったため空欄。
 import sys, os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from page import render, FT
 import lowpoly_season as S
@@ -25,8 +25,8 @@ f"""<div class="f">{pg(1)}<div class="lb">お知らせ</div>
 <h1 style="margin-top:14px;font-size:62px">年末年始<span class="ac">休業</span>のお知らせ</h1>
 <div style="margin-top:14px">{COV}</div>
 <div class="days"><div class="k">休業期間</div>
-<div class="v">{BL} 〜 {BL}</div></div>
-<p class="t" style="margin-top:14px;font-size:28px">新年は {BL} から営業いたします。<br>休業中の事故のご連絡先は、次の画像へ。</p>
+<div class="v"><span class="ac">12月31日（木）〜 1月3日（日）</span></div></div>
+<p class="t" style="margin-top:14px;font-size:28px">新年は <b class="ac">1月4日（月）</b>から営業いたします。<br>休業中の事故のご連絡先は、次の画像へ。</p>
 <div class="sw">スワイプ →</div>{FT}</div>""",
 f"""<div class="f">{pg(2)}<div class="lb">休業中に事故が起きたら</div>
 <h2 style="margin-top:14px;font-size:44px;margin-bottom:6px">ご契約の保険会社の<span class="ac">事故受付</span>へ</h2>
