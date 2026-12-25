@@ -112,6 +112,24 @@ def cityhall(s, x, y):
     s.box(x+1.6, y+0.7, H, 1.4, 1.2, 0.7, '#d8d3c9', top='#c9c3b8')            # 塔屋
     s.cyl(x+W+0.6, y+D+0.4, 0, 0.06, 3.6, METAL, n=6)                          # 旗のポール
 
+
+def child_rider(s, x, y, k=1.0, shirt='#e0703a', pants=NAVY, helm='#3f78c8'):
+    # bicycle(s, x, y, k=k) に乗る子ども（顔は描かない・ヘルメットをかぶる）。2026-12-25 森川さんの指示で追加
+    u = s.u*k
+    hip = (x+0.68*k, y, 1.5*k); sh_ = (x+1.0*k, y, 2.3*k); hand = (x+1.68*k, y, 1.66*k)
+    knee = (x+1.12*k, y+0.15*k, 1.25*k); foot = (x+0.98*k, y+0.15*k, 0.45*k)
+    knee2 = (x+0.95*k, y-0.15*k, 1.05*k); foot2 = (x+0.75*k, y-0.15*k, 0.35*k)
+    s.line3(hip, knee2, sh(pants, 0.8), 0.2*u); s.line3(knee2, foot2, sh(pants, 0.8), 0.18*u)   # 奥の足
+    s.line3(hip, sh_, shirt, 0.42*u)                                                            # 胴
+    s.line3(hip, knee, pants, 0.2*u); s.line3(knee, foot, pants, 0.18*u)                        # 手前の足
+    s.box(foot[0]-0.05*k, foot[1]-0.05*k, foot[2]-0.08*k, 0.25*k, 0.15*k, 0.12*k, '#2a3340')  # くつ
+    s.line3((sh_[0], sh_[1]+0.12*k, sh_[2]-0.05*k), hand, sh(shirt, 0.9), 0.14*u)             # うで
+    hx, hy = s.p(x+1.12*k, y, 2.72*k); R = 0.3*u                                              # 頭（顔なし）
+    oc = [(hx + R*math.cos(2*math.pi*i/8 + 0.39), hy + R*math.sin(2*math.pi*i/8 + 0.39)) for i in range(8)]
+    for i in range(8):
+        s.flat([(hx, hy), oc[i], oc[(i+1) % 8]], sh('#f0c9a0', 1.05 - 0.12*(i in (0, 1, 2))))
+    helmet(s, x+1.12*k, y, 2.8*k, helm, 0.3*k)
+
 # ---- 12/26 自転車事故と賠償 ----
 def bike_cover():
     # 夕方の道：自転車・信号機・家
@@ -166,12 +184,13 @@ def ticket_scene():
     return s.svg(480)
 
 def safe_scene():
-    # まとめ：ヘルメット・ライト付き自転車・書類
+    # まとめ：ヘルメットの子どもが乗ったライト付き自転車・書類
     s = Scene(520, 220, u=24, ox=150, oy=50, seed=71)
+    # ヘルメットをかぶった子どもが自転車に乗る（2026-12-25 森川さんの指示）
     s.plane(0, 0, 9, 3.2, 0, ROAD, n=6, j=0.05)
-    bicycle(s, 0.4, 1.8, BLUE, k=1.4)
-    helmet(s, 5.6, 1.6, 0, '#3f78c8', 1.1)
-    papers(s, 7.2, 0.6, 0)
+    bicycle(s, 1.0, 1.8, BLUE, k=1.6)
+    child_rider(s, 1.0, 1.8, k=1.6)
+    papers(s, 6.6, 0.6, 0)
     return s.svg(480)
 
 # ---- 12/30 年末の倉敷メモ ----
