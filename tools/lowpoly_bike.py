@@ -35,14 +35,26 @@ def bicycle(s, x, y, col=BLUE, light=True, basket=False, k=1.0):
     if basket:
         s.box(x+1.85*k, y-0.3*k, 1.25*k, 0.6*k, 0.6*k, 0.4*k, '#c9cfd6')
 
-def helmet(s, x, y, z=0, col=ORANGE, k=1.0):
-    # ヘルメット（段々に細くなるドーム＋前のひさし＋白い通気の線）
-    s.box(x+0.45*k, y-0.45*k, z, 0.45*k, 0.9*k, 0.12*k, sh(col, 0.8))
-    for i, (r, h) in enumerate(((0.72, 0.3), (0.64, 0.22), (0.5, 0.18), (0.3, 0.12))):
-        zz = z + (0, 0.3, 0.52, 0.7)[i]*k
-        s.cyl(x, y, zz, r*k, h*k, sh(col, 1.0 + 0.04*i), n=10)
-    for dy in (-0.22, 0.22):
-        s.line3((x-0.5*k, y+dy*k, z+0.72*k), (x+0.5*k, y+dy*k, z+0.72*k), '#ffffff', 2.5)
+def helmet(s, x, y, z=0, col='#3f78c8', k=1.0):
+    # 自転車用ヘルメット（横から見た丸いドーム＋通気口の穴＋前のひさし＋あごひも）。画面座標で描く
+    cx, cy = s.p(x, y, z); u = s.u*k
+    R, Hh = 1.25*u, 1.05*u
+    n = 10
+    rim = [(cx + R*math.cos(math.pi*t/n), cy) for t in range(n+1)]          # 下のふち（右→左）
+    arc = [(cx + R*math.cos(math.pi*t/n), cy - Hh*math.sin(math.pi*t/n)) for t in range(n+1)]
+    for t in range(n):                                                       # ドームを三角形で
+        c = (cx, cy - 0.15*Hh)
+        s.flat([c, arc[t], arc[t+1]], sh(col, 1.12 - 0.05*abs(t - 3.5)/1.0 if t < 7 else 0.85))
+    s.flat([(cx-R, cy), (cx+R, cy), (cx+R*0.92, cy+0.22*u), (cx-R*0.92, cy+0.22*u)], sh(col, 0.7))   # ふちの帯
+    for (a, b) in ((0.22, 0.38), (0.42, 0.58), (0.62, 0.78)):               # 通気口（細長い穴）
+        pa = math.pi*a; pb = math.pi*b
+        s.flat([(cx + 0.88*R*math.cos(pa), cy - 0.88*Hh*math.sin(pa)), (cx + 0.88*R*math.cos(pb), cy - 0.88*Hh*math.sin(pb)),
+                (cx + 0.45*R*math.cos(pb), cy - 0.45*Hh*math.sin(pb)), (cx + 0.45*R*math.cos(pa), cy - 0.45*Hh*math.sin(pa))], '#1c2a3a')
+    s.flat([(cx+R*0.8, cy-0.05*u), (cx+R*1.35, cy+0.12*u), (cx+R*1.3, cy+0.3*u), (cx+R*0.85, cy+0.22*u)], '#2a3340')   # ひさし
+    for sx in (-0.35, 0.35):                                                 # あごひも
+        s.el.append('<polyline points="%.1f,%.1f %.1f,%.1f %.1f,%.1f" fill="none" stroke="#2a2a2a" stroke-width="%.1f" stroke-linejoin="round"/>'
+                    % (cx+sx*R, cy+0.2*u, cx+sx*R*0.5, cy+0.75*u, cx, cy+0.9*u, 0.08*u))
+    s.pts += [(cx, cy+0.95*u), (cx+R*1.4, cy)]
 
 def signal(s, x, y, h=2.6):
     # 歩行者用ではなく車道用の信号機（柱＋横長の箱に3つの灯）
