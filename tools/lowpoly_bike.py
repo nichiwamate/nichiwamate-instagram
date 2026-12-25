@@ -167,12 +167,14 @@ def gomi_scene():
     return s.svg(440)
 
 def window_scene():
-    # 市役所の窓口のかわりに、事務所とカレンダーとスマホ
+    # 市の窓口のイメージ：役所の建物・前の道・止めた車・木（森川さんの指示でカレンダーとスマホはやめた）
     s = Scene(500, 200, u=24, ox=160, oy=40, seed=77)
     s.plane(0, 0, 10, 4.6, 0, GRASS, n=6, j=0.08)
-    office(s, 0.6, 0.8)
-    calendar(s, 5.2, 1.6, 0, 1.6, 1.8)
-    smartphone(s, 8.0, 2.0, 0, 1.1)
+    s.plane(0, 4.6, 10, 5.8, 0, ROAD, n=6)
+    s.tree(0.4, 0.6, 0.8)
+    office(s, 1.2, 0.8)
+    car(s, 5.6, 2.4, RED)
+    s.tree(9.0, 0.8, 0.9); s.tree(9.4, 3.0, 0.75)
     return s.svg(440)
 
 # ---- 2027-01-01 新年のあいさつ ----
@@ -187,12 +189,12 @@ def newyear_scene():
     return s.svg(480)
 
 def office_newyear():
-    # 事務所に門松（1/4から営業）・スマホ
+    # 事務所に門松（1/4から営業）・初日の出・木（森川さんの指示でスマホはやめた）
     s = Scene(520, 230, u=22, ox=200, oy=40, seed=83)
     s.plane(0, 0, 11, 5.0, 0, GRASS, n=6, j=0.08)
     s.plane(0, 5.0, 11, 6.2, 0, ROAD, n=6)
     office(s, 1.6, 1.0)
     kadomatsu(s, 1.4, 4.0, 0.7); kadomatsu(s, 4.9, 4.0, 0.7)
     sun(s, 8.0, -1.0, 3.6, 0.8)
-    smartphone(s, 8.6, 2.4, 0, 1.2)
+    s.tree(8.4, 1.2, 0.95); s.tree(9.6, 3.2, 0.8)
     return s.svg(480)
