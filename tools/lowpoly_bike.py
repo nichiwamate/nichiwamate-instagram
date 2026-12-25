@@ -81,6 +81,25 @@ def kagami(s, x, y, z=0, k=1.0):
     bx, by = s.p(x, y, z+1.92*k)
     s.flat([(bx, by), (bx+22*k, by-10*k), (bx+8*k, by+4*k)], PINE)
 
+def cityhall(s, x, y):
+    # 市役所のようなビル（4階建て・窓の列・入口のひさし・屋上の塔屋・旗のポール。文字なし）
+    W, D, H = 4.6, 2.6, 3.4
+    s.box(x, y, 0, W, D, H, '#e8e4dc', top='#d5d0c6')
+    for f in range(4):
+        v0 = 0.08 + f*0.235
+        for i in range(6):
+            u0 = 0.05 + i*0.157
+            if f == 0 and i in (2, 3):
+                continue
+            s.on_front(x, y, 0, W, D, H, u0, v0+0.05, u0+0.11, v0+0.17, '#8fc3e6')
+        for i in range(3):
+            u0 = 0.1 + i*0.3
+            s.on_front(x, y, 0, W, D, H, u0, v0+0.05, u0+0.18, v0+0.17, '#8fc3e6', side='x')
+    s.on_front(x, y, 0, W, D, H, 0.36, 0, 0.64, 0.2, '#ffd98a')               # 入口
+    s.box(x+1.5, y+D, 0.75, 1.6, 0.6, 0.12, '#3e6aa6')                         # ひさし
+    s.box(x+1.6, y+0.7, H, 1.4, 1.2, 0.7, '#d8d3c9', top='#c9c3b8')            # 塔屋
+    s.cyl(x+W+0.6, y+D+0.4, 0, 0.06, 3.6, METAL, n=6)                          # 旗のポール
+
 # ---- 12/26 自転車事故と賠償 ----
 def bike_cover():
     # 夕方の道：自転車・信号機・家
@@ -167,14 +186,14 @@ def gomi_scene():
     return s.svg(440)
 
 def window_scene():
-    # 市の窓口のイメージ：役所の建物・前の道・止めた車・木（森川さんの指示でカレンダーとスマホはやめた）
+    # 市の窓口のイメージ：市役所のようなビル・前の道・止めた車・木（森川さんの指示でカレンダーとスマホはやめた）
     s = Scene(500, 200, u=24, ox=160, oy=40, seed=77)
     s.plane(0, 0, 10, 4.6, 0, GRASS, n=6, j=0.08)
     s.plane(0, 4.6, 10, 5.8, 0, ROAD, n=6)
     s.tree(0.4, 0.6, 0.8)
-    office(s, 1.2, 0.8)
-    car(s, 5.6, 2.4, RED)
-    s.tree(9.0, 0.8, 0.9); s.tree(9.4, 3.0, 0.75)
+    cityhall(s, 1.2, 0.6)
+    car(s, 7.0, 2.6, RED)
+    s.tree(9.4, 0.8, 0.9)
     return s.svg(440)
 
 # ---- 2027-01-01 新年のあいさつ ----
