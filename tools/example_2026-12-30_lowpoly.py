@@ -3,7 +3,7 @@ import sys, os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from page import render, FT
 import lowpoly_bike as B
 from lowpoly import fit
-COV=fit(B.town_year_end(),620,300); GM=fit(B.gomi_scene(),620,290); WN=fit(B.window_scene(),620,260)
+COV=fit(B.town_year_end(),700,305); GM=fit(B.gomi_scene(),620,290); WN=fit(B.window_scene(),620,260)
 N=3
 def pg(i): return f'<div class="pg">{i}/{N}</div>'
 X="""

@@ -3,7 +3,7 @@ import sys, os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from page import render, FT
 import lowpoly_bike as B
 from lowpoly import fit
-NY=fit(B.newyear_scene(),720,370); OF=fit(B.office_newyear(),620,255)
+NY=fit(B.newyear_scene(),720,370); OF=fit(B.office_newyear(),600,225)
 N=2
 def pg(i): return f'<div class="pg">{i}/{N}</div>'
 X="""
@@ -20,7 +20,7 @@ f"""<div class="f">{pg(1)}<div class="lb">謹賀新年</div>
 f"""<div class="f">{pg(2)}<div class="lb">本年もよろしくお願いいたします</div>
 <div style="margin-top:14px">{OF}</div>
 <div class="days"><div class="k">新年は</div><div class="v">1月4日（月）から営業いたします</div></div>
-<div class="win" style="margin-top:16px">休業中（1月3日まで）に事故が起きた場合は、<br>ご契約の<span class="ac">保険会社の事故受付</span>（24時間・<br>保険証券に記載）へご連絡ください。</div>
+<div class="win" style="margin-top:16px">休業中（1月3日まで）に事故が起きた場合は、<br>ご契約の<span class="ac">保険会社の事故受付</span>（24時間・<br>保険証券に記載）へご連絡ください。<br><span class="ac">事故の際は、担当者か代理店へご連絡ください。</span></div>
 <p class="t" style="font-weight:700;font-size:29px;margin-top:12px">皆さまにとって、穏やかで<br>安全な一年になりますように。</p>
 <p style="font-size:36px;font-weight:900;color:#c0703a;margin-top:2px">TEL 086-522-1176</p>
 {FT}</div>""",

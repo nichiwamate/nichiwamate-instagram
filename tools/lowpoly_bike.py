@@ -197,13 +197,17 @@ def safe_scene():
 def town_year_end():
     # 玉島の町（事務所・家・海・門松）
     s = Scene(540, 300, u=22, ox=230, oy=40, seed=73)
-    s.plane(0, 0, 11, 5.2, 0, GRASS, n=6, j=0.08)
-    s.plane(0, 5.2, 11, 6.4, 0, ROAD, n=6)
-    sea(s, 0, 11, 6.4, 9.6)
-    office(s, 3.6, 1.2)
-    house(s, 0.2, 0.6, roof='#a6463a'); house(s, 8.4, 0.4, roof='#3e6aa6')
-    kadomatsu(s, 3.6, 4.4, 0.6); kadomatsu(s, 6.8, 4.4, 0.6)
-    s.box(4.2, 8.0, -0.15, 1.6, 0.7, 0.4, '#ffffff'); s.box(4.6, 8.1, 0.25, 0.5, 0.5, 0.35, ORANGE)
+    # 家と事務所が重ならないよう、間をあけて左から順に描く（2026-12-25 森川さんの指示）
+    s.plane(0, 0, 16.4, 5.2, 0, GRASS, n=8, j=0.08)
+    s.plane(0, 5.2, 16.4, 6.4, 0, ROAD, n=8)
+    sea(s, 0, 16.4, 6.4, 9.6)
+    house(s, 0.4, 1.4, roof='#a6463a')
+    s.tree(5.0, 1.2, 0.8)
+    office(s, 6.4, 1.2)
+    s.tree(11.2, 1.2, 0.8)
+    house(s, 12.6, 1.4, roof='#3e6aa6')
+    kadomatsu(s, 6.4, 4.3, 0.6); kadomatsu(s, 9.6, 4.3, 0.6)
+    s.box(7.0, 8.0, -0.15, 1.6, 0.7, 0.4, '#ffffff'); s.box(7.4, 8.1, 0.25, 0.5, 0.5, 0.35, ORANGE)
     return s.svg(480)
 
 def gomi_scene():
